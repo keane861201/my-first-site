@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>베트남 상담회 스케쥴러 · 2026 10/17~18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #F7F6F2; --surface: #FFFFFF; --surface2: #F0EEE8;
+    --border: rgba(0,0,0,0.10); --border2: rgba(0,0,0,0.18);
+    --text: #1A1A18; --text2: #6B6B62; --text3: #A8A89E;
+    --green: #1D9E75; --green-light: #E1F5EE; --green-mid: #5DCAA5;
+    --amber: #EF9F27; --amber-light: #FAEEDA; --red: #E24B4A;
+    --purple-light: #EEEDFE; --purple: #3C3489;
+    --blue-light: #E6F1FB; --blue: #0C447C;
+    --coral-light: #FAECE7; --coral: #4A1B0C;
+    --radius: 10px; --radius-lg: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.6; }
+
+  .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; gap: 1rem; height: 56px; position: sticky; top: 0; z-index: 100; }
+  .topbar-logo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; }
+  .flag { width: 24px; height: 24px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
+  .topbar-divider { width: 1px; height: 20px; background: var(--border2); }
+  .topbar-sub { font-size: 12px; color: var(--text2); font-family: 'DM Mono', monospace; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .dday-badge { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; background: var(--green); color: #fff; padding: 4px 12px; border-radius: 99px; }
+  .add-task-btn { display: flex; align-items: center; gap: 5px; padding: 6px 14px; font-size: 13px; font-weight: 500; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: #fff; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; }
+  .add-task-btn:hover { background: #0F6E56; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  .summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 2rem; }
+  .s-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+  .s-label { font-size: 11px; color: var(--text3); letter-spacing: 0.04em; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+  .s-val { font-size: 28px; font-weight: 700; color: var(--text); font-family: 'DM Mono', monospace; line-height: 1.1; }
+  .s-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+  .s-card.hl { background: var(--green); border-color: var(--green); }
+  .s-card.hl .s-label, .s-card.hl .s-sub { color: rgba(255,255,255,0.8); }
+  .s-card.hl .s-val { color: #fff; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px; width: fit-content; }
+  .tab { padding: 7px 18px; font-size: 13px; font-weight: 500; border: none; border-radius: 7px; background: transparent; color: var(--text2); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .tab.active { background: var(--text); color: #fff; }
+  .tab:not(.active):hover { background: var(--surface2); color: var(--text); }
+
+  .kanban { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+  .kanban-col { min-height: 300px; }
+  .col-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 2px; margin-bottom: 10px; border-bottom: 2px solid; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .col-todo .col-head { border-color: #C8C7BE; color: var(--text2); }
+  .col-inprogress .col-head { border-color: #378ADD; color: #185FA5; }
+  .col-review .col-head { border-color: var(--amber); color: #854F0B; }
+  .col-done .col-head { border-color: var(--green); color: #0F6E56; }
+  .col-cnt { font-family: 'DM Mono', monospace; font-size: 11px; background: var(--surface2); border-radius: 99px; padding: 1px 8px; color: var(--text2); font-weight: 400; }
+
+  .task-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; transition: border-color 0.15s, transform 0.1s; }
+  .task-card:hover { border-color: var(--border2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .task-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .task-desc { font-size: 11px; color: var(--text2); margin-bottom: 8px; line-height: 1.5; }
+  .task-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .tag { font-size: 10px; padding: 2px 8px; border-radius: 99px; font-weight: 500; }
+  .tag-recruit { background: var(--purple-light); color: var(--purple); }
+  .tag-ops { background: var(--blue-light); color: var(--blue); }
+  .tag-pr { background: var(--amber-light); color: #633806; }
+  .tag-event { background: var(--green-light); color: #085041; }
+  .tag-post { background: var(--coral-light); color: var(--coral); }
+  .priority { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .p-high { background: var(--red); } .p-mid { background: var(--amber); } .p-low { background: var(--green); }
+  .due { font-size: 10px; color: var(--text3); margin-left: auto; font-family: 'DM Mono', monospace; display: flex; align-items: center; gap: 3px; }
+  .card-btns { display: flex; gap: 5px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--border); align-items: center; }
+  .card-btn { font-size: 11px; padding: 3px 10px; border: 1px solid var(--border2); border-radius: 6px; background: transparent; color: var(--text2); cursor: pointer; font-family: 'Noto Sans KR', sans-serif; }
+  .card-btn:hover { background: var(--surface2); color: var(--text); }
+  .card-btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+  .card-btn.primary:hover { background: #0F6E56; }
+  .card-btn.danger { color: var(--red); margin-left: auto; }
+  .card-btn.danger:hover { background: #FCEBEB; }
+
+  .recruit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .day-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; }
+  .day-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.25rem; }
+  .day-title { font-size: 18px; font-weight: 700; color: var(--text); }
+  .day-date { font-size: 12px; color: var(--text2); margin-top: 2px; font-family: 'DM Mono', monospace; }
+  .day-badge { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 99px; }
+  .badge-open { background: var(--green-light); color: #0F6E56; }
+  .badge-full { background: var(--green); color: #fff; }
+  .prog-nums { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+  .prog-nums strong { color: var(--text); font-family: 'DM Mono', monospace; }
+  .progress-bar { height: 8px; background: var(--surface2); border-radius: 99px; overflow: hidden; margin-bottom: 1.25rem; }
+  .progress-fill { height: 100%; border-radius: 99px; background: var(--green); transition: width 0.4s; }
+  .progress-fill.warn { background: var(--amber); }
+  .slot-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin-bottom: 1rem; }
+  .slot { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--text3); cursor: pointer; background: var(--surface2); position: relative; overflow: hidden; }
+  .slot:hover { border-color: var(--green-mid); }
+  .slot.filled { background: var(--green-light); border-color: var(--green-mid); color: #085041; }
+  .slot.filled:hover { background: #FAECE7; border-color: #F0997B; }
+  .slot-num { position: absolute; top: 3px; left: 4px; font-size: 8px; color: var(--text3); opacity: 0.5; font-family: 'DM Mono', monospace; }
+  .input-row { display: flex; gap: 8px; }
+  .input-row input { flex: 1; padding: 8px 12px; font-size: 13px; border: 1px solid var(--border2); border-radius: 8px; background: var(--surface); color: var(--text); font-family: 'Noto Sans KR', sans-serif; outline: none; }
+  .input-row input:focus { border-color: var(--green); }
+  .input-row button { padding: 8px 16px; font-size: 13px; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: #fff; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+  .input-row button:hover { background: #0F6E56; }
+  .names-list { margin-top: 12px; }
+  .name-item { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .name-item:last-child { border-bottom: none; }
+  .name-del { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 16px; padding: 0 4px; line-height: 1; }
+  .name-del:hover { color: var(--red); }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--surface); border-radius: 16px; padding: 1.5rem; width: 400px; max-width: 94vw; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+  .modal-head h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+  .modal-close { background: none; border: none; font-size: 22px; color: var(--text3); cursor: pointer; line-height: 1; padding: 0; }
+  .mf-row { margin-bottom: 10px; }
+  .mf-label { display: block; font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+  .mf-input { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid var(--border2); border-radius: 8px; background: var(--surface); color: var(--text); font-family: 'Noto Sans KR', sans-serif; outline: none; }
+  .mf-input:focus { border-color: var(--green); }
+  .mf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modal-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1.25rem; }
+  .btn-cancel { padding: 8px 18px; font-size: 13px; border: 1px solid var(--border2); border-radius: 8px; background: transparent; color: var(--text2); cursor: pointer; font-family: 'Noto Sans KR', sans-serif; }
+  .btn-save { padding: 8px 18px; font-size: 13px; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: #fff; cursor: pointer; font-weight: 500; font-family: 'Noto Sans KR', sans-serif; }
+  .btn-save:hover { background: #0F6E56; }
+
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--text); color: #fff; padding: 10px 18px; border-radius: var(--radius); font-size: 13px; opacity: 0; transform: translateY(8px); transition: all 0.25s; z-index: 300; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) { .summary { grid-template-columns: repeat(2,1fr); } .kanban { grid-template-columns: repeat(2,1fr); } .recruit { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .kanban { grid-template-columns: 1fr; } .topbar { padding: 0 1rem; } .container { padding: 1.25rem 1rem; } .topbar-sub { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="topbar-logo" href="#">
+    <div class="flag"><i class="ti ti-flag" style="font-size:14px;"></i></div>
+    베트남 상담회
+  </a>
+  <div class="topbar-divider"></div>
+  <span class="topbar-sub">2026. 10. 17 ~ 18</span>
+  <div class="topbar-right">
+    <button class="add-task-btn" onclick="openModal()"><i class="ti ti-plus" style="font-size:14px;"></i> 태스크 추가</button>
+    <span class="dday-badge" id="dday-badge">D-...</span>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>새 태스크 추가</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="mf-row">
+      <label class="mf-label">태스크 이름 <span style="color:var(--red);">*</span></label>
+      <input type="text" id="m-name" class="mf-input" placeholder="예: 현수막 제작">
+    </div>
+    <div class="mf-row">
+      <label class="mf-label">설명</label>
+      <input type="text" id="m-desc" class="mf-input" placeholder="간단한 설명 (선택 사항)">
+    </div>
+    <div class="mf-grid">
+      <div class="mf-row">
+        <label class="mf-label">상태</label>
+        <select id="m-status" class="mf-input">
+          <option value="todo">할 일</option>
+          <option value="inprogress">진행 중</option>
+          <option value="review">검토</option>
+          <option value="done">완료</option>
+        </select>
+      </div>
+      <div class="mf-row">
+        <label class="mf-label">카테고리</label>
+        <select id="m-tag" class="mf-input">
+          <option value="ops">운영</option>
+          <option value="pr">홍보</option>
+          <option value="recruit">모집</option>
+          <option value="event">행사</option>
+          <option value="post">사후</option>
+        </select>
+      </div>
+    </div>
+    <div class="mf-grid">
+      <div class="mf-row">
+        <label class="mf-label">우선순위</label>
+        <select id="m-priority" class="mf-input">
+          <option value="high">높음</option>
+          <option value="mid">중간</option>
+          <option value="low">낮음</option>
+        </select>
+      </div>
+      <div class="mf-row">
+        <label class="mf-label">마감일</label>
+        <input type="text" id="m-due" class="mf-input" placeholder="예: 10/15">
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">취소</button>
+      <button class="btn-save" onclick="saveTask()">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="summary">
+    <div class="s-card hl">
+      <div class="s-label"><i class="ti ti-calendar-event"></i> D-DAY</div>
+      <div class="s-val" id="dday">—</div>
+      <div class="s-sub">10월 17일(토)까지</div>
+    </div>
+    <div class="s-card">
+      <div class="s-label"><i class="ti ti-users"></i> 총 모집 목표</div>
+      <div class="s-val">40</div>
+      <div class="s-sub">하루 20명 × 2일</div>
+    </div>
+    <div class="s-card">
+      <div class="s-label"><i class="ti ti-user-check"></i> 현재 신청자</div>
+      <div class="s-val" id="total-reg">0</div>
+      <div class="s-sub" id="total-pct">목표 대비 0%</div>
+    </div>
+    <div class="s-card">
+      <div class="s-label"><i class="ti ti-checklist"></i> 완료 태스크</div>
+      <div class="s-val" id="done-cnt">0/11</div>
+      <div class="s-sub">준비 진행률</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setView('kanban')"><i class="ti ti-layout-kanban"></i> 준비 현황</button>
+    <button class="tab" onclick="setView('recruit')"><i class="ti ti-users"></i> 인원 모집</button>
+  </div>
+
+  <div id="view-area"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const cols = ['todo','inprogress','review','done'];
+const statusMap = {todo:'할 일', inprogress:'진행 중', review:'검토', done:'완료'};
+const tagMap = {recruit:'모집', ops:'운영', pr:'홍보', event:'행사', post:'사후'};
+let nextId = 12;
+let view = 'kanban';
+
+let tasks = [
+  {id:1, name:'상담회 기획안 작성', desc:'일정, 장소, 프로그램 구성 확정', status:'done', tag:'ops', priority:'high', due:'10/01'},
+  {id:2, name:'장소 예약 및 세팅 계획', desc:'상담 부스 배치, 필요 장비 목록 작성', status:'done', tag:'ops', priority:'high', due:'10/05'},
+  {id:3, name:'홍보물 제작', desc:'포스터, SNS 배너, 초대장 디자인', status:'inprogress', tag:'pr', priority:'high', due:'10/07'},
+  {id:4, name:'SNS 홍보 게시', desc:'인스타그램, 페이스북, 카카오 채널 게시', status:'inprogress', tag:'pr', priority:'high', due:'10/08'},
+  {id:5, name:'신청 폼 제작 및 배포', desc:'구글폼 또는 자체 폼 링크 공유', status:'inprogress', tag:'recruit', priority:'high', due:'10/08'},
+  {id:6, name:'상담 인력 섭외 및 배정', desc:'통역, 상담사, 진행요원 확보', status:'todo', tag:'ops', priority:'high', due:'10/10'},
+  {id:7, name:'1차 신청자 명단 확인', desc:'17일 참가자 최소 10명 이상 확보', status:'todo', tag:'recruit', priority:'mid', due:'10/11'},
+  {id:8, name:'참가자 사전 안내 발송', desc:'일정, 장소, 준비사항 안내 문자/이메일', status:'todo', tag:'recruit', priority:'mid', due:'10/14'},
+  {id:9, name:'현장 세팅 및 리허설', desc:'장비 점검, 동선 확인, 역할 분담', status:'todo', tag:'event', priority:'high', due:'10/16'},
+  {id:10, name:'상담회 운영 (10/17~18)', desc:'현장 진행, 참가자 응대 및 상담 진행', status:'todo', tag:'event', priority:'high', due:'10/18'},
+  {id:11, name:'결과 정리 및 사후 관리', desc:'참가자 피드백 수집, 결과 보고서 작성', status:'todo', tag:'post', priority:'mid', due:'10/25'},
+];
+
+let day1 = new Array(20).fill(null);
+let day2 = new Array(20).fill(null);
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem('vn_scheduler_2026');
+    if (saved) {
+      const d = JSON.parse(saved);
+      if (d.tasks) tasks = d.tasks;
+      if (d.day1) day1 = d.day1;
+      if (d.day2) day2 = d.day2;
+      if (d.nextId) nextId = d.nextId;
+    }
+  } catch(e) {}
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('vn_scheduler_2026', JSON.stringify({tasks, day1, day2, nextId}));
+  } catch(e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function calcDday() {
+  const target = new Date(2026, 9, 17);
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const diff = Math.ceil((target - now) / 86400000);
+  if (diff > 0) return 'D-' + diff;
+  if (diff === 0) return 'D-DAY';
+  return 'D+' + Math.abs(diff);
+}
+
+function updateSummary() {
+  const dd = calcDday();
+  document.getElementById('dday').textContent = dd;
+  document.getElementById('dday-badge').textContent = dd;
+  const reg = day1.filter(Boolean).length + day2.filter(Boolean).length;
+  document.getElementById('total-reg').textContent = reg;
+  document.getElementById('total-pct').textContent = '목표 대비 ' + Math.round(reg / 40 * 100) + '%';
+  const done = tasks.filter(t => t.status === 'done').length;
+  document.getElementById('done-cnt').textContent = done + '/' + tasks.length;
+}
+
+function setView(v) {
+  view = v;
+  document.querySelectorAll('.tab').forEach(b => {
+    b.classList.toggle('active',
+      (v === 'kanban' && b.textContent.includes('준비')) ||
+      (v === 'recruit' && b.textContent.includes('모집')));
+  });
+  render();
+}
+
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('m-name').focus(), 50);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  ['m-name','m-desc','m-due'].forEach(id => {
+    document.getElementById(id).value = '';
+    document.getElementById(id).style.borderColor = '';
+  });
+}
+
+function saveTask() {
+  const name = document.getElementById('m-name').value.trim();
+  if (!name) {
+    document.getElementById('m-name').style.borderColor = 'var(--red)';
+    document.getElementById('m-name').focus();
+    return;
+  }
+  tasks.push({
+    id: nextId++,
+    name,
+    desc: document.getElementById('m-desc').value.trim() || '—',
+    status: document.getElementById('m-status').value,
+    tag: document.getElementById('m-tag').value,
+    priority: document.getElementById('m-priority').value,
+    due: document.getElementById('m-due').value.trim() || '—',
+  });
+  saveData();
+  closeModal();
+  setView('kanban');
+  showToast('태스크가 추가되었습니다!');
+}
+
+function deleteTask(id) {
+  if (!confirm('이 태스크를 삭제하시겠습니까?')) return;
+  tasks = tasks.filter(t => t.id !== id);
+  saveData();
+  render();
+  showToast('태스크가 삭제되었습니다.');
+}
+
+function moveTask(id, newStatus) {
+  const t = tasks.find(t => t.id === id);
+  if (t) { t.status = newStatus; saveData(); render(); showToast('상태가 변경되었습니다.'); }
+}
+
+function renderKanban() {
+  let html = '<div class="kanban">';
+  cols.forEach(col => {
+    const ct = tasks.filter(t => t.status === col);
+    const next = cols[cols.indexOf(col) + 1];
+    const prev = cols[cols.indexOf(col) - 1];
+    html += '<div class="kanban-col col-' + col + '">';
+    html += '<div class="col-head"><span>' + statusMap[col] + '</span><span class="col-cnt">' + ct.length + '</span></div>';
+    ct.forEach(t => {
+      html += '<div class="task-card">';
+      html += '<div class="task-name">' + t.name + '</div>';
+      html += '<div class="task-desc">' + t.desc + '</div>';
+      html += '<div class="task-meta">';
+      html += '<span class="priority p-' + t.priority + '"></span>';
+      html += '<span class="tag tag-' + t.tag + '">' + tagMap[t.tag] + '</span>';
+      html += '<span class="due"><i class="ti ti-calendar" style="font-size:11px;"></i> ' + t.due + '</span>';
+      html += '</div>';
+      html += '<div class="card-btns">';
+      if (prev) html += '<button class="card-btn" onclick="moveTask(' + t.id + ',\'' + prev + '\')">← 이전</button>';
+      if (next) html += '<button class="card-btn primary" onclick="moveTask(' + t.id + ',\'' + next + '\')">→ ' + statusMap[next] + '</button>';
+      html += '<button class="card-btn danger" onclick="deleteTask(' + t.id + ')" title="삭제"><i class="ti ti-trash" style="font-size:12px;"></i></button>';
+      html += '</div></div>';
+    });
+    html += '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function addPerson(dayIdx) {
+  const inp = document.getElementById('name-' + dayIdx);
+  const name = inp.value.trim();
+  if (!name) { inp.focus(); return; }
+  const arr = dayIdx === 1 ? day1 : day2;
+  const idx = arr.indexOf(null);
+  if (idx === -1) { showToast('이미 20명이 모집 완료되었습니다!'); inp.value = ''; return; }
+  arr[idx] = name;
+  inp.value = '';
+  saveData();
+  render();
+  showToast(name + '님이 추가되었습니다.');
+}
+
+function removePerson(dayIdx, slotIdx) {
+  const arr = dayIdx === 1 ? day1 : day2;
+  const name = arr[slotIdx];
+  if (!name) return;
+  if (confirm(name + '님을 명단에서 삭제하시겠습니까?')) {
+    arr[slotIdx] = null;
+    arr.sort((a, b) => (a === null) - (b === null));
+    saveData();
+    render();
+    showToast(name + '님이 삭제되었습니다.');
+  }
+}
+
+function renderRecruit() {
+  function dayBlock(label, date, arr, dayIdx) {
+    const filled = arr.filter(Boolean).length;
+    const pct = Math.round(filled / 20 * 100);
+    const fillClass = pct < 50 ? 'warn' : '';
+    const badgeClass = pct >= 100 ? 'badge-full' : 'badge-open';
+    const badgeText = pct >= 100 ? '모집 완료' : '모집 중';
+
+    let slots = '';
+    arr.forEach((v, i) => {
+      if (v) {
+        slots += '<div class="slot filled" onclick="removePerson(' + dayIdx + ',' + i + ')" title="' + v + ' (클릭하여 삭제)"><span class="slot-num">' + (i+1) + '</span><i class="ti ti-user" style="font-size:13px;"></i></div>';
+      } else {
+        slots += '<div class="slot"><span class="slot-num">' + (i+1) + '</span></div>';
+      }
+    });
+
+    let nameItems = '';
+    arr.forEach((v, i) => {
+      if (v) {
+        nameItems += '<div class="name-item"><span><i class="ti ti-user-circle" style="font-size:14px;vertical-align:-2px;margin-right:5px;color:var(--green);"></i>' + v + '</span><button class="name-del" onclick="removePerson(' + dayIdx + ',' + i + ')" title="삭제">×</button></div>';
+      }
+    });
+
+    return '<div class="day-card">' +
+      '<div class="day-header"><div><div class="day-title">' + label + '</div><div class="day-date">' + date + '</div></div><span class="day-badge ' + badgeClass + '">' + badgeText + '</span></div>' +
+      '<div class="prog-nums"><span>신청자 <strong>' + filled + '</strong>명</span><span>목표 20명 · <strong>' + pct + '%</strong></span></div>' +
+      '<div class="progress-bar"><div class="progress-fill ' + fillClass + '" style="width:' + pct + '%"></div></div>' +
+      '<div class="slot-grid">' + slots + '</div>' +
+      '<div class="input-row"><input type="text" id="name-' + dayIdx + '" placeholder="신청자 이름 입력" onkeydown="if(event.key===\'Enter\')addPerson(' + dayIdx + ')"><button onclick="addPerson(' + dayIdx + ')"><i class="ti ti-plus" style="font-size:14px;"></i> 추가</button></div>' +
+      (filled > 0 ? '<div class="names-list">' + nameItems + '</div>' : '') +
+      '</div>';
+  }
+
+  return '<div class="recruit">' +
+    dayBlock('1일차', '2026년 10월 17일 (토)', day1, 1) +
+    dayBlock('2일차', '2026년 10월 18일 (일)', day2, 2) +
+    '</div>';
+}
+
+function render() {
+  document.getElementById('view-area').innerHTML = view === 'kanban' ? renderKanban() : renderRecruit();
+  updateSummary();
+}
+
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+document.getElementById('m-name').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') saveTask();
+});
+
+loadData();
+render();
+</script>
+</body>
+</html>
